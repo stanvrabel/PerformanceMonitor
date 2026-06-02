@@ -1,0 +1,130 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Performance";
+}
+
+<div class="performance-dashboard">
+    <div class="dashboard-header">
+        <h2><i class="bi bi-speedometer2"></i> System Monitor</h2>
+        <div class="last-update">Last updated: <span id="lastUpdate">--:--:--</span></div>
+    </div>
+
+    <div class="row g-2 mb-2">
+        <div class="col-md-3">
+            <div class="metric-card">
+                <div class="metric-icon"><i class="bi bi-cpu"></i></div>
+                <div class="metric-info">
+                    <div class="metric-label">CPU Usage</div>
+                    <div class="metric-value" id="cpuUsage">0%</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="metric-card">
+                <div class="metric-icon"><i class="bi bi-memory"></i></div>
+                <div class="metric-info">
+                    <div class="metric-label">Memory</div>
+                    <div class="metric-value" id="memoryUsage">0 GB</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="metric-card">
+                <div class="metric-icon"><i class="bi bi-hdd"></i></div>
+                <div class="metric-info">
+                    <div class="metric-label">Disk</div>
+                    <div class="metric-value" id="diskUsage">0%</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="metric-card">
+                <div class="metric-icon"><i class="bi bi-wifi"></i></div>
+                <div class="metric-info">
+                    <div class="metric-label">Network</div>
+                    <div class="metric-value" id="networkUsage">0 KB/s</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-2 mb-2">
+        <div class="col-lg-8">
+            <div class="row g-2">
+                <div class="col-12">
+                    <div class="chart-card">
+                        <h5><i class="bi bi-graph-up"></i> CPU Usage History</h5>
+                        <div class="chart-container">
+                            <canvas id="cpuChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="chart-card">
+                        <h5><i class="bi bi-graph-up"></i> Memory Usage History</h5>
+                        <div class="chart-container">
+                            <canvas id="memoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="info-card mb-2" style="height: calc(50% - 4px);">
+                <h6><i class="bi bi-pc-display"></i> System Info</h6>
+                <table class="table table-sm mb-0">
+                    <tr><td><strong>OS:</strong></td><td id="osInfo">@Model.SystemInfo.OperatingSystem</td></tr>
+                    <tr><td><strong>CPU:</strong></td><td id="processorInfo">@Model.SystemInfo.ProcessorCount Cores</td></tr>
+                    <tr><td><strong>RAM:</strong></td><td id="totalRam">@Model.SystemInfo.TotalMemoryGB GB</td></tr>
+                    <tr><td><strong>Uptime:</strong></td><td id="uptime">@Model.SystemInfo.Uptime</td></tr>
+                </table>
+            </div>
+            <div class="info-card" style="height: calc(50% - 4px);">
+                <h6><i class="bi bi-graph-up-arrow"></i> Summary</h6>
+                <table class="table table-sm mb-0">
+                    <tr><td><strong>Avg CPU:</strong></td><td id="avgCpu">--</td></tr>
+                    <tr><td><strong>Peak Mem:</strong></td><td id="peakMemory">--</td></tr>
+                    <tr><td><strong>Processes:</strong></td><td id="processCount">@Model.SystemInfo.ProcessCount</td></tr>
+                    <tr><td><strong>Threads:</strong></td><td id="threadCount">--</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-2">
+        <div class="col-12">
+            <div class="processes-card">
+                <div class="processes-header">
+                    <h5><i class="bi bi-list-task"></i> Running Processes</h5>
+                    <button class="btn btn-sm btn-primary" onclick="refreshProcesses()">
+                        <i class="bi bi-arrow-clockwise"></i> Refresh
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover process-table">
+                        <thead>
+                            <tr>
+                                <th>Process Name</th>
+                                <th>PID</th>
+                                <th>CPU %</th>
+                                <th>Memory (MB)</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="processTableBody">
+                            <tr>
+                                <td colspan="5" class="text-center">Loading processes...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="~/js/performance.js" asp-append-version="true"></script>
+}
